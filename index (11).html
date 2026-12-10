@@ -1,0 +1,844 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #302033;
+  background: linear-gradient(135deg, #ffe2ef, #eadbff);
+}
+
+header {
+  background: linear-gradient(120deg, #e85c9d, #9454bd);
+  color: white;
+  padding: 30px 15px;
+}
+
+header h1 {
+  font-size: 38px;
+  line-height: 1.5;
+}
+
+header p {
+  font-size: 21px;
+  line-height: 1.8;
+}
+
+nav {
+  background: #291e30;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+nav button {
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 17px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+nav button:hover {
+  color: #ff9ac8;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 15px;
+  min-height: 550px;
+}
+
+h2 {
+  color: #873d82;
+  font-size: 30px;
+  line-height: 1.6;
+}
+
+main p {
+  font-size: 19px;
+  line-height: 1.9;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 22px 16px;
+  box-shadow: 0 5px 15px #8e4e9a30;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  background: #fff0f7;
+}
+
+.card h3 {
+  color: #a13d83;
+  font-size: 23px;
+}
+
+.card p {
+  font-size: 17px;
+}
+
+.emoji {
+  font-size: 46px;
+}
+
+.back {
+  background: #9e4b91;
+  color: white;
+  padding: 12px 25px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.back:hover {
+  background: #6d326d;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.details-card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  margin: 20px auto;
+  text-align: right;
+  line-height: 2;
+  box-shadow: 0 5px 15px #8e4e9a25;
+}
+
+.details-card h3 {
+  color: #9e4b91;
+  font-size: 24px;
+}
+
+.details-card p,
+.details-card li {
+  font-size: 19px;
+  line-height: 2;
+}
+
+.notice {
+  background: #fff0f7;
+  border-right: 6px solid #c85b9a;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.question {
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  margin: 18px 0;
+  text-align: right;
+}
+
+.question label {
+  display: block;
+  font-size: 18px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.question input {
+  margin-left: 8px;
+  accent-color: #a34494;
+}
+
+.action-button {
+  background: #9e4b91;
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 25px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.result {
+  font-size: 21px;
+  font-weight: bold;
+  color: #873d82;
+  margin: 20px;
+}
+
+footer {
+  background: #291e30;
+  color: white;
+  padding: 25px;
+}
+
+footer h2 {
+  color: #ffadd2;
+}
+
+@media(max-width: 500px) {
+  header h1 {
+    font-size: 29px;
+  }
+
+  h2 {
+    font-size: 25px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    padding: 16px 9px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الثقة والأمان الإلكتروني</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🔐 الثقة والأمان الإلكتروني</h1>
+  <p>مدى ارتباط ثقة طلاب المرحلة الثانوية بمؤشرات التشفير المرئية</p>
+</header>
+
+<nav>
+  <button onclick="showHome()">الرئيسية</button>
+  <button onclick="showCategory('indicators')">مؤشرات الأمان</button>
+  <button onclick="showCategory('trust')">ثقة الطلاب</button>
+  <button onclick="showCategory('security')">الأمان الحقيقي</button>
+  <button onclick="showCategory('protection')">حماية البيانات</button>
+</nav>
+
+<main>
+  <section id="home">
+    <h2>مرحبًا بك في موقع البحث 🔍</h2>
+    <p>
+      يهدف هذا الموقع إلى التعرف على مدى تأثير مؤشرات التشفير
+      المرئية في ثقة طلاب المرحلة الثانوية عند إدخال بياناتهم الشخصية
+      في المواقع الإلكترونية.
+    </p>
+
+    <div class="cards" id="categoryList"></div>
+  </section>
+
+  <section id="page" class="hidden">
+    <button class="back" onclick="goBack()">⬅ رجوع</button>
+    <h2 id="pageTitle"></h2>
+    <p id="pageDescription"></p>
+    <div class="cards" id="itemList"></div>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <button class="back" onclick="showHome()">⬅ الرئيسية</button>
+    <h2>اختبر معلوماتك 🧠</h2>
+    <div id="quizContent"></div>
+  </section>
+
+</main>
+
+<footer>
+  <h2>الثقة الرقمية تبدأ بالوعي 🔐</h2>
+  <p>إعداد موقع تعليمي حول الأمان والثقة الإلكترونية</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+<script>
+
+
+const categories = [
+  {
+    id: "indicators",
+    name: "مؤشرات الأمان المرئية",
+    emoji: "🔒",
+    description: "التعرف على HTTPS وعلامة القفل"
+  },
+  {
+    id: "trust",
+    name: "ثقة طلاب المرحلة الثانوية",
+    emoji: "👩‍🎓",
+    description: "كيف تؤثر المؤشرات في ثقة الطلاب؟"
+  },
+  {
+    id: "security",
+    name: "الأمان الحقيقي",
+    emoji: "🛡️",
+    description: "هل المؤشرات تعني أن الموقع آمن تمامًا؟"
+  },
+  {
+    id: "protection",
+    name: "حماية البيانات الشخصية",
+    emoji: "🔐",
+    description: "طرق حماية المعلومات عند استخدام الإنترنت"
+  },
+  {
+    id: "research",
+    name: "منهجية البحث",
+    emoji: "📊",
+    description: "أسئلة البحث وأهدافه ونتائجه المتوقعة"
+  }
+];
+
+const topics = {
+  indicators: [
+    ["ما هو HTTPS؟", "🌐", "https"],
+    ["ما معنى علامة القفل؟", "🔒", "lock"],
+    ["الفرق بين HTTP وHTTPS", "⚖️", "difference"],
+    ["كيف نتعرف على اتصال مشفر؟", "🔍", "encrypted"]
+  ],
+
+  trust: [
+    ["مفهوم الثقة الإلكترونية", "🤝", "digitalTrust"],
+    ["ثقة الطلاب في المواقع", "👩‍🎓", "studentTrust"],
+    ["تأثير علامة القفل على الثقة", "🔐", "lockTrust"],
+    ["العوامل المؤثرة في قرار الطالب", "🧠", "factors"]
+  ],
+
+  security: [
+    ["هل HTTPS يضمن الأمان؟", "🛡️", "realSecurity"],
+    ["التصيد الإلكتروني", "🎣", "phishing"],
+    ["المواقع المزيفة", "⚠️", "fakeSites"],
+    ["الفرق بين التشفير والموثوقية", "🔎", "encryption"]
+  ],
+
+  protection: [
+    ["البيانات الشخصية", "🪪", "personalData"],
+    ["كلمات المرور", "🔑", "passwords"],
+    ["التحقق من الموقع", "🌍", "checkSite"],
+    ["نصائح الاستخدام الآمن", "💡", "safeUse"]
+  ],
+
+  research: [
+    ["مشكلة البحث", "❓", "problem"],
+    ["أهداف البحث", "🎯", "goals"],
+    ["أهمية البحث", "⭐", "importance"],
+    ["أسئلة البحث", "📝", "questions"]
+  ]
+};
+
+const details = {
+  https: {
+    title: "ما هو HTTPS؟",
+    text: "HTTPS هو اختصار لبروتوكول نقل النص التشعبي الآمن. يستخدم التشفير لحماية البيانات أثناء انتقالها بين متصفح المستخدم والموقع الإلكتروني.",
+    points: [
+      "يساعد على حماية البيانات أثناء انتقالها.",
+      "يقلل إمكانية اعتراض المعلومات وقراءتها أثناء النقل.",
+      "يعتمد على بروتوكولات التشفير مثل TLS.",
+      "لا يثبت بمفرده أن الموقع تابع لجهة موثوقة."
+    ]
+  },
+
+  lock: {
+    title: "ما معنى علامة القفل؟",
+    text: "تظهر علامة القفل في بعض المتصفحات بجوار عنوان الموقع أو ضمن معلومات الاتصال. وهي تشير إلى وجود اتصال مشفر وآمن من ناحية الاتصال.",
+    points: [
+      "تشير إلى استخدام اتصال مشفر.",
+      "تساعد المستخدم على التعرف على حالة الاتصال.",
+      "لا تعني أن صاحب الموقع معروف أو موثوق.",
+      "قد تستخدم المواقع الاحتيالية HTTPS أيضًا."
+    ]
+  },
+
+  difference: {
+    title: "الفرق بين HTTP وHTTPS",
+    text: "الفرق الأساسي أن HTTPS يضيف طبقة حماية وتشفير للاتصال، بينما HTTP لا يوفر هذا التشفير.",
+    points: [
+      "HTTP لا يشفر الاتصال بالطريقة التي يوفرها HTTPS.",
+      "HTTPS يحمي البيانات أثناء انتقالها.",
+      "يفضل استخدام المواقع التي تعتمد HTTPS.",
+      "وجود HTTPS لا يكفي وحده للحكم على مصداقية الموقع."
+    ]
+  },
+
+  encrypted: {
+    title: "كيف نتعرف على اتصال مشفر؟",
+    text: "يمكن التحقق من عنوان الموقع ومعلومات الاتصال من خلال المتصفح.",
+    points: [
+      "التأكد من أن العنوان يبدأ بـ HTTPS.",
+      "فتح معلومات الاتصال التي يعرضها المتصفح.",
+      "الانتباه إلى التحذيرات الأمنية.",
+      "عدم الاعتماد على علامة القفل وحدها."
+    ]
+  },
+
+  digitalTrust: {
+    title: "مفهوم الثقة الإلكترونية",
+    text: "الثقة الإلكترونية هي شعور المستخدم بالاطمئنان عند التعامل مع موقع إلكتروني أو مشاركة معلومات معه.",
+    points: [
+      "وضوح هوية الجهة المسؤولة عن الموقع.",
+      "وجود سياسة خصوصية واضحة.",
+      "حماية المعلومات الشخصية.",
+      "سمعة الموقع وتجارب المستخدمين.",
+      "وجود اتصال مشفر."
+    ]
+  },
+
+  studentTrust: {
+    title: "ثقة طلاب المرحلة الثانوية",
+    text: "قد تتأثر ثقة الطلاب بالمواقع الإلكترونية بعدة عوامل، ومنها شكل الموقع ومصداقيته ومؤشرات الأمان التي تظهر في المتصفح.",
+    points: [
+      "مدى معرفة الطالب بمعنى HTTPS.",
+      "مدى فهم الطالب لوظيفة علامة القفل.",
+      "خبرة الطالب السابقة مع المواقع.",
+      "مدى وعي الطالب بمخاطر مشاركة بياناته.",
+      "مدى قدرته على التمييز بين المواقع الموثوقة والمزيفة."
+    ]
+  },
+
+  lockTrust: {
+    title: "تأثير علامة القفل على الثقة",
+    text: "قد تجعل علامة القفل بعض الطلاب يشعرون بمزيد من الاطمئنان، لكن هذا الشعور لا يعني بالضرورة أن الموقع آمن من جميع المخاطر.",
+    points: [
+      "قد تزيد المؤشرات المرئية شعور المستخدم بالثقة.",
+      "قد لا يعرف بعض المستخدمين معناها الحقيقي.",
+      "قد يخلط المستخدم بين التشفير ومصداقية الموقع.",
+      "يجب الجمع بين المؤشرات والفحص الواعي للموقع."
+    ]
+  },
+
+  factors: {
+    title: "العوامل المؤثرة في قرار الطالب",
+    text: "قرار الطالب بإدخال بياناته الشخصية قد يتأثر بمجموعة من العوامل التقنية والنفسية والمعرفية.",
+    points: [
+      "وجود HTTPS.",
+      "ظهور علامة القفل أو معلومات الاتصال الآمن.",
+      "شهرة الموقع وسمعته.",
+      "وضوح سياسة الخصوصية.",
+      "مدى وعي الطالب بالأمن الرقمي."
+    ]
+  },
+
+  realSecurity: {
+    title: "هل HTTPS يضمن الأمان؟",
+    text: "لا. HTTPS يحمي الاتصال بين المتصفح والموقع، لكنه لا يضمن أن الموقع نفسه صادق أو خالٍ من المحتوى الضار.",
+    points: [
+      "قد يكون الموقع الاحتيالي يستخدم HTTPS.",
+      "قد يطلب الموقع بيانات لا يحتاج إليها.",
+      "قد تكون سياسة الخصوصية غير واضحة.",
+      "يجب فحص عنوان الموقع وهوية الجهة المسؤولة عنه."
+    ]
+  },
+
+  phishing: {
+    title: "التصيد الإلكتروني",
+    text: "التصيد الإلكتروني هو محاولة خداع المستخدم للحصول على معلوماته الشخصية من خلال رسائل أو صفحات تنتحل صفة جهات موثوقة.",
+    points: [
+      "قد تصل محاولات التصيد عبر البريد أو الرسائل.",
+      "قد تقلد الصفحات المزيفة مواقع معروفة.",
+      "وجود HTTPS لا يمنع التصيد وحده.",
+      "يجب التحقق من عنوان الموقع قبل إدخال المعلومات."
+    ]
+  },
+
+  fakeSites: {
+    title: "المواقع المزيفة",
+    text: "المواقع المزيفة هي صفحات تحاول تقليد مواقع حقيقية لخداع المستخدمين.",
+    points: [
+      "قد تستخدم أسماء قريبة من أسماء المواقع الأصلية.",
+      "قد تعرض شعارات وصورًا مشابهة.",
+      "قد تستخدم اتصال HTTPS.",
+      "يجب التأكد من عنوان الموقع ومصدره."
+    ]
+  },
+
+  encryption: {
+    title: "الفرق بين التشفير والموثوقية",
+    text: "التشفير يتعلق بحماية الاتصال والبيانات أثناء انتقالها، أما الموثوقية فتتعلق بمدى صدق الجهة التي تدير الموقع والتزامها بحماية المستخدم.",
+    points: [
+      "التشفير يحمي البيانات أثناء النقل.",
+      "الموثوقية تتعلق بهوية الموقع ومصداقيته.",
+      "قد يكون الموقع مشفرًا لكنه غير موثوق.",
+      "الأمان يحتاج إلى أكثر من مؤشر واحد."
+    ]
+  },
+
+  personalData: {
+    title: "البيانات الشخصية",
+    text: "البيانات الشخصية هي المعلومات التي تتعلق بشخص محدد أو يمكن أن تساعد في التعرف عليه.",
+    points: [
+      "الاسم الكامل.",
+      "رقم الهاتف.",
+      "البريد الإلكتروني.",
+      "العنوان.",
+      "بيانات الحسابات وكلمات المرور."
+    ]
+  },
+
+  passwords: {
+    title: "كلمات المرور",
+    text: "كلمات المرور وسيلة أساسية لحماية الحسابات، وينبغي التعامل معها بسرية.",
+    points: [
+      "استخدام كلمة مرور قوية وفريدة لكل حساب.",
+      "عدم مشاركة كلمات المرور مع الآخرين.",
+      "تفعيل المصادقة متعددة العوامل عند توفرها.",
+      "عدم حفظ كلمات المرور على أجهزة عامة."
+    ]
+  },
+
+  checkSite: {
+    title: "التحقق من الموقع",
+    text: "قبل إدخال بياناتك، لا تكتفِ بالنظر إلى علامة القفل. تحقق من هوية الجهة وعنوان الموقع والغرض من طلب البيانات.",
+    points: [
+      "مراجعة عنوان الموقع بعناية.",
+      "التأكد من هوية الجهة المسؤولة.",
+      "قراءة سياسة الخصوصية.",
+      "عدم إدخال معلومات غير ضرورية.",
+      "الانتباه إلى التحذيرات الصادرة عن المتصفح."
+    ]
+  },
+
+  safeUse: {
+    title: "نصائح الاستخدام الآمن",
+    text: "الوعي الرقمي يساعد الطلاب على استخدام المواقع الإلكترونية بطريقة أكثر أمانًا.",
+    points: [
+      "لا تشارك بياناتك الشخصية دون ضرورة.",
+      "لا تضغط على روابط مجهولة.",
+      "تحقق من الموقع قبل تسجيل الدخول.",
+      "استخدم كلمات مرور قوية.",
+      "اطلب المساعدة عند ظهور تحذير أمني."
+    ]
+  },
+
+  problem: {
+    title: "مشكلة البحث",
+    text: "تتمثل مشكلة البحث في التعرف على مدى ارتباط ثقة طلاب المرحلة الثانوية بإدخال بياناتهم الشخصية في المواقع الإلكترونية بوجود مؤشرات التشفير المرئية مثل HTTPS وعلامة القفل، ومدى إدراكهم أن هذه المؤشرات لا تعني بالضرورة تحقق الأمان الكامل.",
+    points: [
+      "هل يثق الطلاب بالمواقع التي تعرض HTTPS؟",
+      "هل تؤثر علامة القفل في قرار إدخال البيانات؟",
+      "هل يميز الطلاب بين التشفير والموثوقية؟"
+    ]
+  },
+
+  goals: {
+    title: "أهداف البحث",
+    text: "يسعى البحث إلى فهم العلاقة بين مؤشرات الأمان المرئية ومستوى ثقة الطلاب.",
+    points: [
+      "قياس معرفة الطلاب بمؤشر HTTPS.",
+      "التعرف على فهمهم لعلامة القفل.",
+      "دراسة تأثير هذه المؤشرات في الثقة.",
+      "تحديد مدى إدراك الطلاب لمخاطر المواقع المزيفة.",
+      "تعزيز الوعي بالأمان الرقمي."
+    ]
+  },
+
+  importance: {
+    title: "أهمية البحث",
+    text: "تنبع أهمية البحث من الاستخدام المتزايد للمواقع الإلكترونية والحاجة إلى حماية بيانات الطلاب الشخصية.",
+    points: [
+      "تعزيز الثقافة الرقمية.",
+      "رفع وعي الطلاب بالخصوصية.",
+      "توضيح حدود مؤشرات الأمان المرئية.",
+      "تشجيع الاستخدام المسؤول للإنترنت."
+    ]
+  },
+
+  questions: {
+    title: "أسئلة البحث",
+    text: "تساعد الأسئلة التالية على توجيه الدراسة وجمع البيانات اللازمة.",
+    points: [
+      "ما مدى معرفة الطلاب بمؤشر HTTPS؟",
+      "إلى أي مدى تؤثر علامة القفل في ثقة الطلاب؟",
+      "هل يعتقد الطلاب أن HTTPS يضمن أمان الموقع بالكامل؟",
+      "ما العوامل الأخرى التي تؤثر في قرار مشاركة البيانات؟"
+    ]
+  }
+};
+
+let history = [];
+
+const home = document.getElementById("home");
+const page = document.getElementById("page");
+const quiz = document.getElementById("quiz");
+
+function hideAll() {
+  home.classList.add("hidden");
+  page.classList.add("hidden");
+  quiz.classList.add("hidden");
+}
+
+function showHome() {
+  history = [];
+  hideAll();
+  home.classList.remove("hidden");
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function openPage(title, description, items, type) {
+  history.push({
+    title: document.getElementById("pageTitle").textContent,
+    description: document.getElementById("pageDescription").textContent,
+    html: document.getElementById("itemList").innerHTML
+  });
+
+  hideAll();
+  page.classList.remove("hidden");
+
+  document.getElementById("pageTitle").textContent = title;
+  document.getElementById("pageDescription").textContent = description;
+
+  const list = document.getElementById("itemList");
+  list.innerHTML = "";
+
+  items.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <div class="emoji">${item[1]}</div>
+      <h3>${item[0]}</h3>
+      <p>اضغط هنا لمعرفة المزيد</p>
+    `;
+
+    if (type === "topic") {
+      card.onclick = () => showDetails(item[2]);
+    }
+
+    if (type === "detail") {
+      card.onclick = () => showDetails(item[2]);
+    }
+
+    list.appendChild(card);
+  });
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function showCategory(id) {
+  const selected = topics[id];
+
+  const names = {
+    indicators: "🔒 مؤشرات الأمان المرئية",
+    trust: "👩‍🎓 ثقة الطلاب",
+    security: "🛡️ الأمان الحقيقي",
+    protection: "🔐 حماية البيانات",
+    research: "📊 منهجية البحث"
+  };
+
+  if (!selected) return;
+
+  openPage(
+    names[id],
+    "اختاري الموضوع الذي تريدين معرفة المزيد عنه",
+    selected,
+    "topic"
+  );
+}
+
+function showDetails(id) {
+  const item = details[id];
+  if (!item) return;
+
+  history.push({
+    title: document.getElementById("pageTitle").textContent,
+    description: document.getElementById("pageDescription").textContent,
+    html: document.getElementById("itemList").innerHTML
+  });
+
+  document.getElementById("pageTitle").textContent = item.title;
+  document.getElementById("pageDescription").textContent =
+    "معلومات وتفاصيل الموضوع";
+
+  const list = document.getElementById("itemList");
+
+  list.innerHTML = `
+    <div class="details-card">
+      <h3>${item.title}</h3>
+      <p>${item.text}</p>
+
+      <div class="notice">
+        <strong>أهم النقاط:</strong>
+        <ul>
+          ${item.points.map(point => `<li>${point}</li>`).join("")}
+        </ul>
+      </div>
+    </div>
+  `;
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function goBack() {
+  if (history.length === 0) {
+    showHome();
+    return;
+  }
+
+  const previous = history.pop();
+
+  document.getElementById("pageTitle").textContent = previous.title;
+  document.getElementById("pageDescription").textContent =
+    previous.description;
+  document.getElementById("itemList").innerHTML = previous.html;
+
+  if (history.length === 0 && !previous.title) {
+    showHome();
+  }
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+// عرض الأقسام الرئيسية
+
+const categoryList = document.getElementById("categoryList");
+
+categories.forEach(item => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <div class="emoji">${item.emoji}</div>
+    <h3>${item.name}</h3>
+    <p>${item.description}</p>
+  `;
+
+  card.onclick = () => showCategory(item.id);
+  categoryList.appendChild(card);
+});
+
+// اختبار المعلومات
+
+const questions = [
+  {
+    q: "ماذا يعني وجود HTTPS في عنوان الموقع؟",
+    options: [
+      "أن الموقع مضمون 100%",
+      "أن الاتصال مشفر",
+      "أن الموقع حكومي"
+    ],
+    answer: 1
+  },
+  {
+    q: "هل وجود علامة القفل يضمن أن الموقع صادق؟",
+    options: [
+      "نعم دائمًا",
+      "لا، ليس بالضرورة",
+      "لا يوجد اتصال بالإنترنت"
+    ],
+    answer: 1
+  },
+  {
+    q: "ما التصرف الأفضل قبل إدخال بياناتك؟",
+    options: [
+      "الاعتماد على القفل فقط",
+      "التحقق من عنوان الموقع وهويته",
+      "إدخال البيانات في أي موقع"
+    ],
+    answer: 1
+  }
+];
+
+function showQuiz() {
+  history = [];
+  hideAll();
+  quiz.classList.remove("hidden");
+
+  const content = document.getElementById("quizContent");
+
+  content.innerHTML = questions.map((item, index) => `
+    <div class="question">
+      <h3>${index + 1}. ${item.q}</h3>
+      ${item.options.map((option, i) => `
+        <label>
+          <input type="radio" name="q${index}" value="${i}">
+          ${option}
+        </label>
+      `).join("")}
+    </div>
+  `).join("") + `
+    <button class="action-button" onclick="checkQuiz()">
+      اعرض النتيجة
+    </button>
+    <div id="quizResult" class="result"></div>
+  `;
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function checkQuiz() {
+  let score = 0;
+  let answered = 0;
+
+  questions.forEach((item, index) => {
+    const selected = document.querySelector(
+      'input[name="q' + index + '"]:checked'
+    );
+
+    if (selected) {
+      answered++;
+      if (Number(selected.value) === item.answer) {
+        score++;
+      }
+    }
+  });
+
+  const result = document.getElementById("quizResult");
+
+  if (answered < questions.length) {
+    result.textContent = "من فضلك أجيبي عن جميع الأسئلة أولًا.";
+    return;
+  }
+
+  result.textContent =
+    "نتيجتك: " + score + " من " + questions.length +
+    " 🌸 " +
+    (score === questions.length
+      ? "ممتاز! معلوماتك رائعة."
+      : "حاولي مراجعة المعلومات مرة أخرى.");
+}
+
+// إضافة زر الاختبار إلى الصفحة الرئيسية
+
+const quizCard = document.createElement("div");
+quizCard.className = "card";
+quizCard.innerHTML = `
+  <div class="emoji">🧠</div>
+  <h3>اختبر معلوماتك</h3>
+  <p>اختبار قصير عن HTTPS والأمان الإلكتروني</p>
+`;
+quizCard.onclick = showQuiz;
+categoryList.appendChild(quizCard);
+
+</script>
+</body>
+</html>
